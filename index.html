@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratyush | Creative Designer</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Helvetica Neue"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        apple: {
+                            black: '#000000',
+                            offblack: '#0a0a0c',
+                            dark: '#1d1d1f',
+                            gray: '#86868b',
+                            light: '#f5f5f7',
+                            white: '#ffffff',
+                            blue: '#0071e3',
+                            darkblue: '#001b3a'
+                        }
+                    },
+                    transitionTimingFunction: {
+                        'apple': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #f5f5f7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .glass {
+            background: rgba(10, 10, 12, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        .btn-noise {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #001b3a 0%, #0071e3 100%);
+            color: white;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px rgba(0, 113, 227, 0.15);
+            transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.3s ease;
+        }
+
+        .btn-noise::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.15;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        .btn-noise:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 113, 227, 0.3);
+        }
+
+        .btn-noise:active {
+            transform: scale(0.97);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 1s cubic-bezier(0.25, 0.1, 0.25, 1), transform 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .squircle {
+            border-radius: 2rem;
+        }
+
+        .hero-glow-1 {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.08) 0%, rgba(10, 10, 12, 0) 60%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .hero-glow-2 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, rgba(10, 10, 12, 0) 60%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bento-social {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), border-color 0.4s ease;
+        }
+        
+        .bento-social::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #001b3a 0%, #0071e3 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            z-index: 0;
+        }
+        
+        .bento-social::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            z-index: 1;
+        }
+        
+        .bento-social:hover {
+            transform: scale(1.02);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .bento-social:hover::before { opacity: 1; }
+        .bento-social:hover::after { opacity: 0.15; }
+        
+        .bento-social > * { position: relative; z-index: 2; }
+        
+        
+        /* --- Infinite Marquee System --- */
+        .marquee-mask-container {
+            position: relative;
+            overflow: hidden;
+            /* Padding and negative margin prevent clipping when items scale up on hover */
+            padding: 2.5rem 0;
+            margin: -2.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+        }
+
+        /* Grouping allows mathematically perfect -50% translation loops */
+        .marquee-group {
+            display: flex;
+            gap: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .marquee-item {
+            display: block; /* Added so anchor tags maintain exact dimensions */
+            position: relative;
+            width: 340px;
+            aspect-ratio: 16/9;
+            flex-shrink: 0;
+            border-radius: 1.5rem; /* Squircle approximation */
+            background-color: #1d1d1f;
+            /* 1px semi-transparent white inner border */
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); 
+            overflow: hidden;
+            cursor: pointer;
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1), filter 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .marquee-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        /* --- Advanced Interaction States --- */
+        /* 1. Pause animation on track hover */
+        .marquee-mask-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* 2. Dim all un-hovered cards to create focus */
+        .marquee-mask-container:hover .marquee-item {
+            opacity: 0.3;
+            filter: grayscale(40%) brightness(0.6);
+            transform: scale(0.98);
+        }
+
+        /* 3. Scale and illuminate the specifically hovered card */
+        .marquee-mask-container .marquee-item:hover {
+            opacity: 1;
+            filter: grayscale(0%) brightness(1.1);
+            transform: scale(1.05);
+            z-index: 20;
+            /* Enhance tactile border and add deep drop shadow */
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        /* --- Animation Bindings --- */
+        .scroll-left { animation: move-left 40s linear infinite; }
+        .scroll-right { animation: move-right 40s linear infinite; }
+
+        @keyframes move-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes move-right {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="selection:bg-apple-blue selection:text-white">
+
+    <!-- Floating Dynamic Island Navigation -->
+    <nav class="fixed top-6 left-6 right-6 md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-4xl z-50 glass rounded-full border border-white/10 transition-all duration-300 shadow-2xl" id="navbar">
+        <div class="px-6 md:px-8 h-14 flex items-center justify-between">
+            <a href="#hero" class="text-lg font-semibold tracking-tight text-white hover:opacity-70 transition-opacity">
+                Pratyush.
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wide text-apple-gray">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#work" class="hover:text-white transition-colors">Work</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+            <a href="#contact" class="md:hidden text-xs font-medium text-apple-gray hover:text-white">Connect</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="hero" class="min-h-[100vh] flex flex-col items-center justify-center pt-24 px-6 text-center relative overflow-hidden">
+            <div class="hero-glow-1"></div>
+            <div class="hero-glow-2"></div>
+
+            <div class="max-w-4xl mx-auto z-10 fade-up relative" style="transition-delay: 100ms;">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 text-xs font-medium text-apple-gray tracking-wide shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-apple-blue animate-pulse"></span>
+                    Available for new projects
+                </div>
+
+                <h1 class="text-6xl md:text-8xl font-bold tracking-tighter mb-6 text-white leading-[1.05]">
+                    High conversion.<br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40">Zero friction.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-apple-gray font-medium mb-12 max-w-2xl mx-auto leading-relaxed tracking-tight">
+                    I engineer visually striking, high-contrast thumbnails that capture audiences instantly. Clean execution. Absolute precision.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                    <a href="#work" class="btn-noise px-8 py-4 rounded-full font-semibold text-[15px] tracking-wide inline-flex items-center justify-center w-full sm:w-auto">
+                        View Portfolio
+                    </a>
+                    <a href="#about" class="px-8 py-4 rounded-full font-medium text-[15px] tracking-wide text-white bg-transparent border border-white/15 hover:bg-white/10 transition-all w-full sm:w-auto">
+                        Learn more
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-32 px-6 bg-transparent relative z-10">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-up items-center">
+                    
+                    <div class="md:col-span-1 glass squircle relative overflow-hidden flex flex-col justify-end group border border-white/10 aspect-square w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/20 to-transparent z-10 opacity-90"></div>
+                        <img src="https://cdn.imageurlgenerator.com/uploads/7e0adedc-ef24-4d90-b037-b7134361acce.jpg" alt="Pratyush" class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 ease-apple group-hover:scale-105">
+                        <div class="relative z-20 p-8 pb-10 mt-auto">
+                            <h3 class="text-white font-bold text-2xl tracking-tight mb-1">Pratyush</h3>
+                            <p class="text-apple-gray text-sm font-medium tracking-wide">Creative Designer</p>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2 glass squircle p-10 md:p-12 flex flex-col justify-center border border-white/10 h-full">
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-8 text-white leading-[1.15]">
+                            Focus on the story.<br>
+                            <span class="text-apple-gray">I'll handle the click.</span>
+                        </h2>
+                        
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-5 py-2.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-sm font-medium text-white shadow-sm transition-colors hover:bg-white/10">YouTube Thumbnails</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-sm font-medium text-white shadow-sm transition-colors hover:bg-white/10">Social Media Posters</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-sm font-medium text-white shadow-sm transition-colors hover:bg-white/10">Visual Strategy</span>
+                            <span class="px-5 py-2.5 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-sm font-medium text-white shadow-sm transition-colors hover:bg-white/10">A/B Testing</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+       <section id="work" class="py-32 overflow-hidden relative z-10">
+            <div class="max-w-5xl mx-auto px-6">
+                <div class="text-center mb-16 fade-up">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Selected Works.</h2>
+                    <p class="text-xl text-apple-gray">Hover to focus. Designed to convert.</p>
+                </div>
+            </div>
+
+            <!-- Full-width marquee container -->
+            <div class="marquee-mask-container w-full fade-up" style="transition-delay: 100ms;">
+                
+                <!-- Top Row: Scrolls Left -->
+            <div class="marquee-track scroll-left">
+                <div class="marquee-group">
+                    <a href="https://cdn.imageurlgenerator.com/uploads/7f772944-a871-4f52-8670-9850d52846ca.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/7f772944-a871-4f52-8670-9850d52846ca.jpg" alt="Work 1"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/50c52502-3b96-4946-a3ca-15b7ebafede8.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/50c52502-3b96-4946-a3ca-15b7ebafede8.jpg" alt="Work 2"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/c71231d9-9f35-446a-99ea-5eb431b8e46e.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/c71231d9-9f35-446a-99ea-5eb431b8e46e.jpg" alt="Work 3"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/a8b1e9d9-5fad-4dfc-acb9-2240ee335d82.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/a8b1e9d9-5fad-4dfc-acb9-2240ee335d82.jpg" alt="Work 4"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/5d3d8b9e-30fe-4b0d-944c-2aa0c49110a1.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/5d3d8b9e-30fe-4b0d-944c-2aa0c49110a1.jpg" alt="Work 5"></a>
+                </div>
+                <!-- Exact duplicate for seamless loop -->
+                <div class="marquee-group" aria-hidden="true">
+                    <a href="https://cdn.imageurlgenerator.com/uploads/7f772944-a871-4f52-8670-9850d52846ca.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/7f772944-a871-4f52-8670-9850d52846ca.jpg" alt="Work 1"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/50c52502-3b96-4946-a3ca-15b7ebafede8.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/50c52502-3b96-4946-a3ca-15b7ebafede8.jpg" alt="Work 2"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/c71231d9-9f35-446a-99ea-5eb431b8e46e.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/c71231d9-9f35-446a-99ea-5eb431b8e46e.jpg" alt="Work 3"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/a8b1e9d9-5fad-4dfc-acb9-2240ee335d82.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/a8b1e9d9-5fad-4dfc-acb9-2240ee335d82.jpg" alt="Work 4"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/5d3d8b9e-30fe-4b0d-944c-2aa0c49110a1.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/5d3d8b9e-30fe-4b0d-944c-2aa0c49110a1.jpg" alt="Work 5"></a>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Scrolls Right -->
+            <div class="marquee-track scroll-right">
+                <div class="marquee-group">
+                    <a href="https://cdn.imageurlgenerator.com/uploads/3ac92352-bb34-41d4-bbc2-88d77b18e7fc.jpeg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/3ac92352-bb34-41d4-bbc2-88d77b18e7fc.jpeg" alt="Work 6"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/ef59ecb3-07d6-4671-9566-f0312ee91b2c.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/ef59ecb3-07d6-4671-9566-f0312ee91b2c.jpg" alt="Work 7"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/0c3df7d9-af8b-47ef-964f-05707aeda0f2.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/0c3df7d9-af8b-47ef-964f-05707aeda0f2.jpg" alt="Work 8"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/24386c5c-163d-461d-8df1-600647527a47.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/24386c5c-163d-461d-8df1-600647527a47.jpg" alt="Work 9"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/d9a91b32-6d89-47dc-b5f2-0bc3d0daf946.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/d9a91b32-6d89-47dc-b5f2-0bc3d0daf946.jpg" alt="Work 10"></a>
+                </div>
+                <!-- Exact duplicate for seamless loop -->
+                <div class="marquee-group" aria-hidden="true">
+                    <a href="https://cdn.imageurlgenerator.com/uploads/3ac92352-bb34-41d4-bbc2-88d77b18e7fc.jpeg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/3ac92352-bb34-41d4-bbc2-88d77b18e7fc.jpeg" alt="Work 6"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/ef59ecb3-07d6-4671-9566-f0312ee91b2c.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/ef59ecb3-07d6-4671-9566-f0312ee91b2c.jpg" alt="Work 7"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/0c3df7d9-af8b-47ef-964f-05707aeda0f2.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/0c3df7d9-af8b-47ef-964f-05707aeda0f2.jpg" alt="Work 8"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/24386c5c-163d-461d-8df1-600647527a47.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/24386c5c-163d-461d-8df1-600647527a47.jpg" alt="Work 9"></a>
+                    <a href="https://cdn.imageurlgenerator.com/uploads/d9a91b32-6d89-47dc-b5f2-0bc3d0daf946.jpg" target="_blank" rel="noopener noreferrer" class="marquee-item"><img src="https://cdn.imageurlgenerator.com/uploads/d9a91b32-6d89-47dc-b5f2-0bc3d0daf946.jpg" alt="Work 10"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Terminal Contact Card -->
+    <section id="contact" class="py-32 px-6 relative z-10">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass squircle p-12 md:p-24 text-center relative overflow-hidden border border-white/10 fade-up min-h-[500px] flex flex-col items-center justify-center shadow-2xl">
+                    <!-- Subtle background glow -->
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-apple-blue/15 via-transparent to-transparent opacity-80 z-0"></div>
+                    
+                    <div class="relative z-10 max-w-2xl mx-auto w-full">
+                        <!-- Ultra-thin pulsing chat bubble icon -->
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-white animate-pulse">
+                                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                            </svg>
+                        </div>
+                        
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-white leading-tight">
+                            Ready to scale your <br class="hidden md:block">click-through rates?
+                        </h2>
+                        
+                        <p class="text-lg text-apple-gray mb-10 font-medium">
+                            Let's collaborate to build visually striking thumbnails that stop the scroll and drive your channel's growth. My inbox is always open.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <button id="primaryChatBtn" class="btn-noise px-8 py-4 rounded-full font-semibold text-[15px] tracking-wide inline-flex items-center justify-center w-full sm:w-auto transition-all duration-300">
+                                Message via Google Chat
+                            </button>
+                            <button id="copyEmailBtn" class="px-8 py-4 rounded-full font-medium text-[15px] tracking-wide text-white bg-white/5 border border-white/15 hover:bg-white/10 hover:shadow-[0_0_24px_rgba(255,255,255,0.15)] transition-all w-full sm:w-auto backdrop-blur-md inline-flex items-center justify-center">
+                                Copy Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Integrated Footer -->
+                    <div class="absolute bottom-6 right-6 md:right-8 text-right opacity-80 hover:opacity-100 transition-opacity">
+                        <p class="text-[10px] text-apple-gray font-medium tracking-wide">© <span id="year">2026</span> Pratyush. Designed with absolute precision.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Advanced Primary CTA Interaction
+            const primaryChatBtn = document.getElementById('primaryChatBtn');
+            
+            if (primaryChatBtn) {
+                primaryChatBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const btn = this;
+                    const originalText = "Message via Google Chat";
+                    const email = "pritmail1621@gmail.com";
+                    
+                    // Stabilize width to prevent jarring layout shifts when text changes
+                    const currentWidth = btn.offsetWidth;
+                    btn.style.minWidth = currentWidth + 'px';
+                    
+                    // Fallback clipboard logic to bypass iFrame restrictions
+                    const textArea = document.createElement("textarea");
+                    textArea.value = email;
+                    textArea.style.top = "0";
+                    textArea.style.left = "0";
+                    textArea.style.position = "fixed";
+                    textArea.style.opacity = "0"; // Invisible
+                    
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    
+                    try {
+                        document.execCommand('copy');
+                        
+                        // Execute tactile visual feedback
+                        btn.innerText = "Email Copied! Opening Chat...";
+                        btn.classList.add('scale-[0.98]', 'brightness-125'); // Slight press-in effect
+                        
+                        // Enforce the 1500ms delay constraint
+                        setTimeout(() => {
+                            window.open('https://chat.google.com/', '_blank');
+                            
+                            // Reset state
+                            btn.innerText = originalText;
+                            btn.style.minWidth = 'auto';
+                            btn.classList.remove('scale-[0.98]', 'brightness-125');
+                        }, 1500);
+                        
+                    } catch (err) {
+                        console.error('Unable to copy', err);
+                        // Failsafe: still open chat if clipboard command is blocked by strict browser security
+                        window.open('https://chat.google.com/', '_blank');
+                    }
+                    
+                    document.body.removeChild(textArea);
+                });
+            }
+
+            // Secondary CTA: Copy Email to Clipboard
+            const copyEmailBtn = document.getElementById('copyEmailBtn');
+            
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const btn = this;
+                    const originalText = "Copy Email";
+                    const email = "pritmail1621@gmail.com";
+                    
+                    // Stabilize width
+                    const currentWidth = btn.offsetWidth;
+                    btn.style.minWidth = currentWidth + 'px';
+                    
+                    // Fallback clipboard logic to bypass iFrame restrictions
+                    const textArea = document.createElement("textarea");
+                    textArea.value = email;
+                    textArea.style.top = "0";
+                    textArea.style.left = "0";
+                    textArea.style.position = "fixed";
+                    textArea.style.opacity = "0"; // Invisible
+                    
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    
+                    try {
+                        document.execCommand('copy');
+                        
+                        // Execute tactile visual feedback
+                        btn.innerText = "Email Copied!";
+                        btn.classList.add('bg-white/10', 'shadow-[0_0_24px_rgba(255,255,255,0.15)]'); // Force hover state style
+                        
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            btn.innerText = originalText;
+                            btn.style.minWidth = 'auto';
+                            btn.classList.remove('bg-white/10', 'shadow-[0_0_24px_rgba(255,255,255,0.15)]');
+                        }, 2000);
+                        
+                    } catch (err) {
+                        console.error('Unable to copy', err);
+                        btn.innerText = "Copy Failed";
+                        setTimeout(() => btn.innerText = originalText, 2000);
+                    }
+                    
+                    document.body.removeChild(textArea);
+                });
+            }
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const animatedElements = document.querySelectorAll(".fade-up");
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            animatedElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
